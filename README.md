@@ -2,8 +2,20 @@
 
 Menu bar app for macOS that plays keyboard sounds system-wide.
 
-    ./scripts/build.sh
-    open "build/Better Keyboard.app"
+## Quick start
+
+Paste into Terminal:
+
+```sh
+git clone https://github.com/calebchin1/typewriter.git ~/typewriter &&
+cd ~/typewriter &&
+./scripts/build.sh &&
+open "build/Better Keyboard.app"
+```
+
+Needs macOS 13 or later with Apple's Command Line Tools. If `git` or `swift` is missing, run
+`xcode-select --install`, let it finish, then paste the block again.
+The app appears in the menu bar, not the Dock.
 
 Grant **Input Monitoring** when asked (System Settings > Privacy & Security).
 The build is ad-hoc signed, so after a rebuild macOS may need the entry removed
