@@ -38,8 +38,11 @@ Files longer than 2 seconds are cut. Missing categories use the built-in sound.
 Stereo placement applies to every pack; position-based pitch is reduced to a
 quarter for file packs so recordings stay realistic.
 
-`python3 scripts/make_typewriter_pack.py` builds the "Real Typewriter" pack from
-the BigSoundBank (CC0) recordings IDs 1065, 2841, 2842 and 2843.
+The "Real Typewriter" pack ships with the app (`Packs/`, copied in by
+`scripts/build.sh`). It was cut from the BigSoundBank (CC0) recordings IDs 1065,
+2841, 2842 and 2843; `python3 scripts/make_typewriter_pack.py` regenerates it if
+those recordings are in the project folder. A folder of the same name in your own
+Packs folder takes priority over the bundled one.
 
 ## Layout
 

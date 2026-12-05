@@ -39,6 +39,14 @@ func selfTest() -> Bool {
         check(sounds.joined().allSatisfy { $0.isFinite && abs($0) <= 1 }, "\(style) samples in range")
     }
 
+    // Only inside the built app, where build.sh copies Packs/ into Resources.
+    if let bundled = Settings.bundledPacksDirectory,
+       FileManager.default.fileExists(atPath: bundled.appendingPathComponent("Real Typewriter").path) {
+        let pack = SoundPack(directory: bundled.appendingPathComponent("Real Typewriter"))
+        check(pack.loadedFiles == 19 && pack.failedFiles.isEmpty, "bundled Real Typewriter loads (\(pack.loadedFiles) files)")
+        check(Settings.availablePacks().contains("Real Typewriter"), "bundled pack is listed")
+    }
+
     print(failures == 0 ? "All checks passed." : "\(failures) check(s) failed.")
     return failures == 0
 }

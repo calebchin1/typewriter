@@ -4,7 +4,7 @@ Run from anywhere; expects the downloaded .wav files in the project folder."""
 import array, pathlib, subprocess, tempfile, wave
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = pathlib.Path.home() / "Library/Application Support/BetterKeyboard/Packs/Real Typewriter"
+OUT = ROOT / "Packs/Real Typewriter"  # bundled into the app by build.sh
 RATE = 48000
 
 # slot: (recording id, start seconds, end seconds, peak level)

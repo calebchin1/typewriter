@@ -45,17 +45,34 @@ public final class Settings {
             .appendingPathComponent("BetterKeyboard/Packs", isDirectory: true)
     }
 
-    public static func availablePacks() -> [String] {
+    /// Packs shipped inside the app, in Contents/Resources/Packs.
+    public static var bundledPacksDirectory: URL? {
+        Bundle.main.resourceURL?.appendingPathComponent("Packs", isDirectory: true)
+    }
+
+    private static func folders(in directory: URL?) -> [String] {
+        guard let directory else { return [] }
         let items = (try? FileManager.default.contentsOfDirectory(
-            at: packsDirectory, includingPropertiesForKeys: [.isDirectoryKey],
+            at: directory, includingPropertiesForKeys: [.isDirectoryKey],
             options: .skipsHiddenFiles)) ?? []
         return items.filter { (try? $0.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true }
-            .map(\.lastPathComponent).sorted()
+            .map(\.lastPathComponent)
+    }
+
+    /// Bundled and user packs; a user folder with the same name as a bundled one wins.
+    public static func availablePacks() -> [String] {
+        Array(Set(folders(in: bundledPacksDirectory) + folders(in: packsDirectory))).sorted()
     }
 
     public func loadPack() -> SoundPack {
         if pack.isEmpty { return SoundPack() }
         if let style = SoundStyle(rawValue: pack) { return SoundPack(style: style) }
-        return SoundPack(directory: Self.packsDirectory.appendingPathComponent(pack))
+        let user = Self.packsDirectory.appendingPathComponent(pack)
+        if Self.folders(in: Self.packsDirectory).contains(pack) { return SoundPack(directory: user) }
+        if let bundled = Self.bundledPacksDirectory?.appendingPathComponent(pack),
+           Self.folders(in: Self.bundledPacksDirectory).contains(pack) {
+            return SoundPack(directory: bundled)
+        }
+        return SoundPack(directory: user)
     }
 }
